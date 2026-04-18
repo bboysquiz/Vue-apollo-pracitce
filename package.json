@@ -1,0 +1,31 @@
+{
+    "name": "vue-apollo-user-insights-dashboard",
+    "private": true,
+    "workspaces": [
+        "apps/*"
+    ],
+    "scripts": {
+        "dev": "concurrently -n server,profile,stats,notes,shell -c yellow,cyan,magenta,green,blue \"npm run dev:server\" \"npm run dev:profile\" \"npm run dev:stats\" \"npm run dev:notes\" \"npm run dev:shell\"",
+        "dev:server": "npm run dev -w server",
+        "dev:shell": "npm run dev -w shell",
+        "dev:profile": "npm run dev -w mf-profile",
+        "dev:stats": "npm run dev -w mf-stats",
+        "dev:notes": "npm run dev -w mf-notes",
+        "storybook": "storybook dev -p 6006",
+        "build-storybook": "storybook build"
+    },
+    "devDependencies": {
+        "@storybook/addon-essentials": "^8.6.18",
+        "@storybook/vue3-webpack5": "^8.6.18",
+        "@vue/compiler-sfc": "^3.5.32",
+        "concurrently": "^9.2.1",
+        "css-loader": "^7.1.4",
+        "html-webpack-plugin": "^5.6.6",
+        "storybook": "^8.6.18",
+        "style-loader": "^4.0.0",
+        "vue-loader": "^17.4.2",
+        "webpack": "^5.106.1",
+        "webpack-cli": "^7.0.2",
+        "webpack-dev-server": "^5.2.3"
+    }
+}
